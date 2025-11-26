@@ -219,7 +219,7 @@
         </div>
         
         <div class="target-date">
-            Até 19 de Dezembro de 2025 às 17:00
+            Até 19 de Dezembro de 2025 às 16:00
         </div>
         <div class="weekend-notice">
             Sábados e domingos não são contabilizados
@@ -227,8 +227,8 @@
     </div>
 
     <script>
-        // Data alvo: 19 de dezembro de 2025 às 17:00
-        const targetDate = new Date('December 19, 2025 17:00:00');
+        // Data alvo: 19 de dezembro de 2025 às 16:00
+        const targetDate = new Date('December 19, 2025 16:00:00');
         
         // Elementos do calendário
         const calendar = document.querySelector('.calendar');
@@ -311,17 +311,17 @@
             // Calcular horas, minutos e segundos para o dia atual
             let hoursLeft, minutesLeft, secondsLeft;
             
-            // Se hoje é dia útil e ainda não chegou às 17h
-            if (isWorkday(now) && now.getHours() < 17) {
+            // Se hoje é dia útil e ainda não chegou às 16h
+            if (isWorkday(now) && now.getHours() < 16) {
                 const endOfWorkday = new Date(now);
-                endOfWorkday.setHours(17, 0, 0, 0);
+                endOfWorkday.setHours(16, 0, 0, 0);
                 
                 const timeUntilEOD = endOfWorkday - now;
                 hoursLeft = Math.floor(timeUntilEOD / (1000 * 60 * 60));
                 minutesLeft = Math.floor((timeUntilEOD % (1000 * 60 * 60)) / (1000 * 60));
                 secondsLeft = Math.floor((timeUntilEOD % (1000 * 60)) / 1000);
             } else {
-                // Se não é dia útil ou já passou das 17h, ir para o próximo dia útil
+                // Se não é dia útil ou já passou das 16h, ir para o próximo dia útil
                 const nextWorkday = getNextWorkday(now);
                 nextWorkday.setHours(9, 0, 0, 0); // Começa às 9h do próximo dia útil
                 
